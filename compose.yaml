@@ -1,0 +1,13 @@
+services:
+  writer:
+    build: .
+    ports:
+      - "127.0.0.1:6080:6080"
+    volumes:
+      - work:/work
+    shm_size: 256mb
+    init: true
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  work:
