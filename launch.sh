@@ -9,4 +9,4 @@ until xdpyinfo >/dev/null 2>&1; do sleep .2; done
 openbox >/tmp/wm.log 2>&1 &
 x11vnc -display :99 -forever -shared -localhost -rfbport 5900 -passwd "$key" -quiet &
 (while true; do libreoffice -env:UserInstallation=file:///tmp/questprofile --norestore --nologo --nofirststartwizard --writer /work/practice.odt; sleep 2; done) &
-exec websockify --web /usr/share/novnc 6080 127.0.0.1:5900
+exec websockify --web /usr/share/novnc "${PORT:-6080}" 127.0.0.1:5900
